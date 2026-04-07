@@ -28,7 +28,7 @@
    ```
 3. ติดตั้งไลบรารีที่จำเป็น:
    ```bash
-   pip install pandas scikit-learn torch torch-geometric pyarrow fastparquet pyvis networkx streamlit
+   pip install pandas scikit-learn torch torch-geometric pyarrow fastparquet pyvis networkx streamlit pyspark
    ```
 
 #### Step 2: ดาวน์โหลดและเตรียม Dataset (Manual Step)

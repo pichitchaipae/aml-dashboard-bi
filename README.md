@@ -28,7 +28,7 @@ Due to the massive size of the enterprise-level dataset (6.9 million records) an
    ```
 3. Install required dependencies:
    ```bash
-   pip install pandas scikit-learn torch torch-geometric pyarrow fastparquet pyvis networkx streamlit
+   pip install pandas scikit-learn torch torch-geometric pyarrow fastparquet pyvis networkx streamlit pyspark
    ```
 
 #### Step 2: Download and Prepare Dataset (Manual Step)
