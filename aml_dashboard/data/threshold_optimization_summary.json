@@ -1,0 +1,82 @@
+{
+  "optimized_at_utc": "2026-04-06T17:25:09Z",
+  "score_column": "predicted_prob",
+  "selected_threshold": 0.5884821414947463,
+  "metrics": {
+    "recall": 0.1708274894810659,
+    "precision": 0.005013377238114838,
+    "fpr": 0.0174649634331934,
+    "flagged_rate": 0.01754392552681242,
+    "tp": 609,
+    "fp": 120866,
+    "tn": 6799618,
+    "fn": 2956
+  },
+  "constraints": {
+    "max_fpr": 0.2,
+    "min_precision": 0.005,
+    "candidate_quantiles": 400,
+    "min_threshold": 0.01,
+    "max_threshold": 0.99,
+    "motif_target_recall": 0.85,
+    "motif_candidate_points": 120,
+    "motif_min_threshold": 0.9,
+    "motif_max_threshold": 0.93
+  },
+  "scaled_motif_calibration": {
+    "selected_motif_confidence_threshold": 0.93,
+    "target_ground_truth_recall": 0.85,
+    "sweet_spot": {
+      "motif_confidence_threshold": 0.93,
+      "graph_recall_ground_truth": 0.9217986314760508,
+      "precision": 0.0004834131440509356,
+      "fpr": 0.9112445025521336,
+      "flagged_rate": 0.91121582184066,
+      "flagged_count": 6309303,
+      "high_confidence_alerts": 6303199,
+      "broad_pattern_alerts": 0,
+      "workload_reduction_pct": 0.0
+    },
+    "executive_options": [
+      {
+        "label": "balanced_recall_90_to_95",
+        "motif_confidence_threshold": 0.93,
+        "graph_recall_ground_truth": 0.9217986314760508,
+        "precision": 0.0004834131440509356,
+        "fpr": 0.9112445025521336,
+        "flagged_rate": 0.91121582184066,
+        "workload_reduction_pct": 0.0
+      },
+      {
+        "label": "min_workload_above_target",
+        "motif_confidence_threshold": 0.93,
+        "graph_recall_ground_truth": 0.9217986314760508,
+        "precision": 0.0004834131440509356,
+        "fpr": 0.9112445025521336,
+        "flagged_rate": 0.91121582184066,
+        "workload_reduction_pct": 0.0
+      }
+    ]
+  },
+  "scaled_motif_tradeoff_curve": [
+    {
+      "motif_confidence_threshold": 0.93,
+      "graph_recall_ground_truth": 0.9217986314760508,
+      "recall": 0.8555399719495091,
+      "precision": 0.0004834131440509356,
+      "fpr": 0.9112445025521336,
+      "flagged_rate": 0.91121582184066,
+      "tp": 3050,
+      "fp": 6306253,
+      "tn": 614231,
+      "fn": 515,
+      "flagged_count": 6309303,
+      "xgb_alerts": 121475,
+      "motif_alerts": 6303199,
+      "high_confidence_alerts": 6303199,
+      "broad_pattern_alerts": 0,
+      "workload_reduction_pct": 0.0
+    }
+  ],
+  "config_path": "/Users/jaopichitchai/Documents/mahidol-university/ITDS345_Business Intelligence/main/aml_dashboard/data/graph_upgrade_config.json"
+}

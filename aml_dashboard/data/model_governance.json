@@ -1,0 +1,110 @@
+{
+  "dataset": {
+    "total_rows": 6924049,
+    "train_rows": 5924049,
+    "test_rows": 1000000,
+    "feature_count": 27,
+    "positive_rate_train": 0.00047889543114852694
+  },
+  "models": {
+    "RandomForest": {
+      "threshold": 0.26905875107175486,
+      "recall": 0.8502747252747253,
+      "fpr": 0.17898530129934592,
+      "precision": 0.0034489675384735395,
+      "f1": 0.00687006803476099,
+      "flagged_rate": 0.179474,
+      "tp": 619,
+      "fp": 178855,
+      "tn": 820417,
+      "fn": 109
+    },
+    "XGBoost": {
+      "threshold": 0.5618949797278971,
+      "recall": 0.8502747252747253,
+      "fpr": 0.12736872443138605,
+      "precision": 0.004839907736815356,
+      "f1": 0.009625028183139874,
+      "flagged_rate": 0.127895,
+      "tp": 619,
+      "fp": 127276,
+      "tn": 871996,
+      "fn": 109
+    }
+  },
+  "champion": {
+    "name": "XGBoost",
+    "threshold": 0.5618949797278971
+  },
+  "architecture_notes": {
+    "core": "Tabular ML with RandomForest and XGBoost only; no GNN and no Spark/GraphFrames motif finding.",
+    "feature_approach": "Uses proxy features (degree/ratio/velocity) as approximations of graph behavior.",
+    "limitations": [
+      "Model scores one transaction at a time (1-hop view), so multi-hop structures are only partially represented.",
+      "CYCLE/BIPARTITE can be lower-recall because cycle_participation and in_out_amount_ratio are approximate signals, not exact graph motif detection.",
+      "High out_degree/fan_out_ratio can also come from legitimate payroll/operational hubs, which can increase false positives."
+    ]
+  },
+  "feature_importance_top15": [
+    {
+      "feature": "time_to_forward_hours",
+      "importance": 0.11825301723595412
+    },
+    {
+      "feature": "in_degree",
+      "importance": 0.10825892813523799
+    },
+    {
+      "feature": "out_degree",
+      "importance": 0.09468463651670392
+    },
+    {
+      "feature": "log_amount_received",
+      "importance": 0.0588703562665181
+    },
+    {
+      "feature": "sent_amt_1h",
+      "importance": 0.05802630948090465
+    },
+    {
+      "feature": "log_amount_paid",
+      "importance": 0.056116646049994126
+    },
+    {
+      "feature": "velocity_24h",
+      "importance": 0.047735928314204916
+    },
+    {
+      "feature": "cross_bank_flag",
+      "importance": 0.04664538033828122
+    },
+    {
+      "feature": "sent_count_24h",
+      "importance": 0.04158162614354313
+    },
+    {
+      "feature": "in_out_amount_ratio",
+      "importance": 0.03752007777366823
+    },
+    {
+      "feature": "fan_in_ratio",
+      "importance": 0.035019644671874836
+    },
+    {
+      "feature": "amount_vs_avg",
+      "importance": 0.03363380127591722
+    },
+    {
+      "feature": "fan_out_ratio",
+      "importance": 0.030845925579514467
+    },
+    {
+      "feature": "sent_amt_24h",
+      "importance": 0.02885504166321966
+    },
+    {
+      "feature": "avg_sent_amount_24h",
+      "importance": 0.028754318803555244
+    }
+  ]
+}

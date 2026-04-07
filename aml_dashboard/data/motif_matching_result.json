@@ -1,0 +1,10 @@
+{
+  "executed_at_utc": "2026-04-06T17:25:02Z",
+  "engine": "pandas_fallback_scaled",
+  "engine_status": "fallback",
+  "updated_alert_table": "/Users/jaopichitchai/Documents/mahidol-university/ITDS345_Business Intelligence/main/aml_dashboard/data/alert_table.parquet",
+  "motif_matches": "/Users/jaopichitchai/Documents/mahidol-university/ITDS345_Business Intelligence/main/aml_dashboard/data/motif_matches.parquet",
+  "motif_summary": "/Users/jaopichitchai/Documents/mahidol-university/ITDS345_Business Intelligence/main/aml_dashboard/data/motif_pattern_summary.json",
+  "working_edge_count": 6924049,
+  "matched_transaction_count": 6717900
+}

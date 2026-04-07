@@ -1,0 +1,12 @@
+{
+  "generated_at_utc": "2026-04-06T17:25:38Z",
+  "embedding_method": "deepwalk_proxy",
+  "embedding_dim": 16,
+  "walk_length": 8,
+  "walks_per_node": 4,
+  "risk_threshold": 0.5884821414947463,
+  "max_edges": 200000,
+  "rows": 124431,
+  "unique_nodes": 96337,
+  "output": "/Users/jaopichitchai/Documents/mahidol-university/ITDS345_Business Intelligence/main/aml_dashboard/data/gnn_ready_features.parquet"
+}

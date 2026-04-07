@@ -1,0 +1,79 @@
+{
+  "gnn": {
+    "backend": "pyg",
+    "architecture": "graphsage",
+    "hidden_dim": 128,
+    "num_layers": 3,
+    "dropout": 0.2,
+    "learning_rate": 0.001,
+    "epochs": 30,
+    "class_imbalance_strategy": "weighted_bce"
+  },
+  "motif": {
+    "engine": "graphframes",
+    "strict_time_window_hours": 24,
+    "min_pattern_size": 3,
+    "enable_exact_pattern_matching": true,
+    "matching_risk_threshold": 0.0,
+    "evaluation_max_edges": 7000000,
+    "high_confidence_min_score": 0.9,
+    "broad_pattern_min_score": 0.7
+  },
+  "structural_features": {
+    "enable_pagerank": true,
+    "enable_betweenness": true,
+    "enable_node2vec": true,
+    "node2vec_dim": 32,
+    "snapshot_interval": "daily"
+  },
+  "thresholds": {
+    "xgb_decision_threshold": 0.5884821414947463,
+    "max_fpr_constraint": 0.2,
+    "min_precision_constraint": 0.005,
+    "candidate_quantiles": 400,
+    "min_threshold": 0.01,
+    "max_threshold": 0.99,
+    "motif_target_recall_constraint": 0.85,
+    "motif_candidate_points": 120,
+    "motif_min_threshold": 0.9,
+    "motif_max_threshold": 0.93,
+    "motif_confidence_threshold": 0.93,
+    "optimization_score_column": "predicted_prob",
+    "optimization_mode": "scaled_motif",
+    "optimized_at_utc": "2026-04-06T17:25:09Z"
+  },
+  "gnn_foundation": {
+    "embedding_method": "deepwalk_proxy",
+    "embedding_dim": 16,
+    "walk_length": 8,
+    "walks_per_node": 4,
+    "max_edges_for_feature_build": 200000
+  },
+  "ui": {
+    "enable_pattern_dropdown": true,
+    "enable_pattern_confidence": true,
+    "default_pattern_filter": "all",
+    "default_deployment_mode": "Balanced (Recommended)"
+  },
+  "performance": {
+    "edge_render_limit": 2000,
+    "enable_layout_cache": true,
+    "cache_ttl_minutes": 60,
+    "progress_bar_enabled": true
+  },
+  "targets": {
+    "min_recall_per_pattern": 0.85,
+    "max_fpr_global": 0.2,
+    "precision_must_improve_vs_tabular": true
+  },
+  "patterns": [
+    "cycle",
+    "fan_in",
+    "fan_out",
+    "bipartite",
+    "stack",
+    "scatter_gather",
+    "gather_scatter",
+    "random"
+  ]
+}

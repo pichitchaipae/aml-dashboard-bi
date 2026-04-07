@@ -1,0 +1,148 @@
+{
+  "overall_ready": true,
+  "dependencies": {
+    "torch": {
+      "name": "torch",
+      "required": true,
+      "available": true,
+      "detail": "GNN runtime"
+    },
+    "torch_geometric": {
+      "name": "torch_geometric",
+      "required": false,
+      "available": true,
+      "detail": "PyG backend option"
+    },
+    "dgl": {
+      "name": "dgl",
+      "required": false,
+      "available": false,
+      "detail": "DGL backend option"
+    },
+    "pyspark": {
+      "name": "pyspark",
+      "required": true,
+      "available": true,
+      "detail": "Spark runtime for motifs"
+    },
+    "graphframes": {
+      "name": "graphframes",
+      "required": true,
+      "available": true,
+      "detail": "GraphFrames motif engine"
+    },
+    "networkx": {
+      "name": "networkx",
+      "required": false,
+      "available": true,
+      "detail": "Centrality features"
+    },
+    "gnn_backend": {
+      "name": "gnn_backend",
+      "required": true,
+      "available": true,
+      "detail": "At least one of torch_geometric or dgl must be available"
+    }
+  },
+  "artifacts": {
+    "alert_table": {
+      "name": "alert_table",
+      "required": true,
+      "available": true,
+      "detail": "/Users/jaopichitchai/Documents/mahidol-university/ITDS345_Business Intelligence/main/aml_dashboard/data/alert_table.parquet"
+    },
+    "model_governance": {
+      "name": "model_governance",
+      "required": true,
+      "available": true,
+      "detail": "/Users/jaopichitchai/Documents/mahidol-university/ITDS345_Business Intelligence/main/aml_dashboard/data/model_governance.json"
+    },
+    "graph_dataset_pt": {
+      "name": "graph_dataset_pt",
+      "required": true,
+      "available": true,
+      "detail": "/Users/jaopichitchai/Documents/mahidol-university/ITDS345_Business Intelligence/main/aml_dashboard/data/aml_graph_dataset.pt"
+    },
+    "raw_transactions": {
+      "name": "raw_transactions",
+      "required": true,
+      "available": true,
+      "detail": "/Users/jaopichitchai/Documents/mahidol-university/ITDS345_Business Intelligence/main/IBM Transactions for Anti Money Laundering (AML)/LI-Small_Trans.csv"
+    }
+  },
+  "target_config": {
+    "gnn": {
+      "backend": "pyg",
+      "architecture": "graphsage",
+      "hidden_dim": 128,
+      "num_layers": 3,
+      "dropout": 0.2,
+      "learning_rate": 0.001,
+      "epochs": 30,
+      "class_imbalance_strategy": "weighted_bce"
+    },
+    "motif": {
+      "engine": "graphframes",
+      "strict_time_window_hours": 24,
+      "min_pattern_size": 3,
+      "enable_exact_pattern_matching": true,
+      "matching_risk_threshold": 0.0,
+      "evaluation_max_edges": 7000000,
+      "high_confidence_min_score": 0.9,
+      "broad_pattern_min_score": 0.7
+    },
+    "structural_features": {
+      "enable_pagerank": true,
+      "enable_betweenness": true,
+      "enable_node2vec": true,
+      "node2vec_dim": 32,
+      "snapshot_interval": "daily"
+    },
+    "thresholds": {
+      "xgb_decision_threshold": 0.5618949797278971,
+      "max_fpr_constraint": 0.2,
+      "min_precision_constraint": 0.005,
+      "candidate_quantiles": 400,
+      "min_threshold": 0.01,
+      "max_threshold": 0.99,
+      "motif_target_recall_constraint": 0.85,
+      "motif_candidate_points": 120,
+      "motif_min_threshold": 0.9,
+      "motif_max_threshold": 0.93
+    },
+    "gnn_foundation": {
+      "embedding_method": "deepwalk_proxy",
+      "embedding_dim": 16,
+      "walk_length": 8,
+      "walks_per_node": 4,
+      "max_edges_for_feature_build": 200000
+    },
+    "ui": {
+      "enable_pattern_dropdown": true,
+      "enable_pattern_confidence": true,
+      "default_pattern_filter": "all",
+      "default_deployment_mode": "Balanced (Recommended)"
+    },
+    "performance": {
+      "edge_render_limit": 2000,
+      "enable_layout_cache": true,
+      "cache_ttl_minutes": 60,
+      "progress_bar_enabled": true
+    },
+    "targets": {
+      "min_recall_per_pattern": 0.85,
+      "max_fpr_global": 0.2,
+      "precision_must_improve_vs_tabular": true
+    },
+    "patterns": [
+      "cycle",
+      "fan_in",
+      "fan_out",
+      "bipartite",
+      "stack",
+      "scatter_gather",
+      "gather_scatter",
+      "random"
+    ]
+  }
+}

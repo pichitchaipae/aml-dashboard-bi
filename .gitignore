@@ -1,0 +1,16 @@
+# Data & Model Files
+*.csv
+*.parquet
+*.pt
+*.txt
+*.pdf
+
+# Environments & Cache
+__pycache__/
+.venv/
+venv/
+.env
+.DS_Store
+
+# Allow .gitkeep to keep directory structures
+!*.gitkeep
